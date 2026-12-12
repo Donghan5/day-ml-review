@@ -62,7 +62,7 @@ Softmax와 Cross-Entropy를 합성하면 gradient가 간단해진다.
 
 $$\frac{\partial\ell}{\partial z_k}=q_k-y_k$$
 
-Hessian은 $\operatorname{diag}(q)-qq^T$로 양의 준정부호다. 따라서 logits에 대한 손실은 볼록하지만 신경망 전체 파라미터에 대해서는 일반적으로 비볼록이다. 이 gradient는 확률 오차를 직접 반영한다. Logistic Regression에서 구현한 BCE가 Transformer의 토큰 손실로 확장되는 이유다.
+Hessian은 $\mathrm{diag}(q)-qq^T$로 양의 준정부호다. 따라서 logits에 대한 손실은 볼록하지만 신경망 전체 파라미터에 대해서는 일반적으로 비볼록이다. 이 gradient는 확률 오차를 직접 반영한다. Logistic Regression에서 구현한 BCE가 Transformer의 토큰 손실로 확장되는 이유다.
 
 수치 안정성을 위해 확률을 먼저 계산하고 로그를 취하기보다 LogSumExp를 사용한다.
 
@@ -93,7 +93,7 @@ Mutual Information은 $I(X;Y)=D_{KL}(p(x,y)\|p(x)p(y))=H(Y)-H(Y\mid X)$이다(�
 
 사전학습 Teacher의 logits를 Student에게 전달할 때 온도 T를 사용한다.
 
-$$p_T=\operatorname{softmax}(z_{teacher}/T),\quad q_T=\operatorname{softmax}(z_{student}/T)$$
+$$p_T=\mathrm{softmax}(z_{teacher}/T),\quad q_T=\mathrm{softmax}(z_{student}/T)$$
 
 $$\mathcal L=(1-\alpha)CE(y,q_1)+\alpha T^2D_{KL}(p_T\|q_T)$$
 

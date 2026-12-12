@@ -43,12 +43,12 @@ $$-\log L=\frac n2\log(2\pi\sigma^2)+\frac1{2\sigma^2}\sum_i(y_i-w^Tx_i-b)^2.$$
 
 고정된 양의 분산에서는 NLL 최소화가 MSE 최소화와 같다. 분산까지 추정하면 $\hat\sigma^2=RSS/n$이다(불편 분산 추정량과 다르다). 더 근본적으로 제곱손실의 모집단 최적 예측은 정규성 없이도 조건부 평균이다.
 
-$$\mathbb E[(Y-a)^2\mid X=x]=\operatorname{Var}(Y\mid X=x)+(\mathbb E[Y\mid X=x]-a)^2.$$
+$$\mathbb E[(Y-a)^2\mid X=x]=\mathrm{Var}(Y\mid X=x)+(\mathbb E[Y\mid X=x]-a)^2.$$
 
 Gaussian 가정은 MSE를 우도로 해석하는 데 필요하지만 평균 예측 자체에 필수는 아니다. 이상치에 강한 조건부 중앙값 추정에는 MAE(Laplace 오차의 위치 MLE), 이분산에는 입력별 분산을 예측하는 Gaussian NLL을 고려한다.
 
 ## 5. Logistic Regression과 언어모델
-$z=w^Tx+b$, $p=\operatorname{sigmoid}(z)$라면 Bernoulli 조건부 우도에서
+$z=w^Tx+b$, $p=\mathrm{sigmoid}(z)$라면 Bernoulli 조건부 우도에서
 
 $$\mathcal L=-\frac1n\sum_i[y_i\log p_i+(1-y_i)\log(1-p_i)].$$
 
@@ -98,7 +98,7 @@ MAP는 $\arg\max_\theta[\log L+\log p(\theta)]$이다. Gaussian prior는 적절�
 | Perplexity | $\exp(\text{token NLL})$ | 동일 tokenizer와 평가 조건 필요; 사실성 측정 아님 |
 | RMSE | $\sqrt{\sum_i(y_i-\hat y_i)^2/n}$ | 분산 및 확률 보정 평가 불가 |
 
-NLL은 확률 예측의 strictly proper scoring rule이다(기대값 기준 참 분포에서 최적). 정확도와 달리 자신 있게 틀린 예측에 큰 페널티를 준다. Calibration은 reliability diagram으로 예측확률과 관측 빈도를 비교한다. ECE는 $\sum_b |B_b|/n\,|\operatorname{acc}(B_b)-\operatorname{conf}(B_b)|$로 계산할 수 있지만 bin 선택에 민감하다.
+NLL은 확률 예측의 strictly proper scoring rule이다(기대값 기준 참 분포에서 최적). 정확도와 달리 자신 있게 틀린 예측에 큰 페널티를 준다. Calibration은 reliability diagram으로 예측확률과 관측 빈도를 비교한다. ECE는 $\sum_b |B_b|/n\,|\mathrm{acc}(B_b)-\mathrm{conf}(B_b)|$로 계산할 수 있지만 bin 선택에 민감하다.
 
 Train/Validation/Test를 먼저 분리하고 전처리와 파라미터 추정은 Train에서 수행한다. 시간 의존 로그는 temporal split, 동일 사용자 반복 관측은 group split을 사용한다. Validation에서 정규화와 calibration을 선택하되 calibration용 데이터는 학습에 사용하지 않는다. Test는 최종 평가에만 사용한다. Baseline은 클래스 빈도 기반 확률, 기존 Logistic Regression 또는 기존 배포 모델이다. 과적합은 train/test NLL 격차로 점검하고 희귀 클래스, 시간대, 사용자군별 NLL과 calibration을 분석한다. 동일 사례의 paired bootstrap(의존 데이터는 block/group bootstrap)으로 성능 차이의 불확실성을 추정한다.
 

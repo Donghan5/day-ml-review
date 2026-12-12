@@ -12,7 +12,7 @@ $$R(f)=\mathbb E_{(X,Y)\sim P}[\ell(Y,f(X))],\qquad \hat R_D(f)=\frac1n\sum_{i=1
 
 ## 2. Bias–Variance Decomposition
 
-회귀에서 $Y=f^*(X)+\epsilon$, $f^*(x)=\mathbb E[Y\mid X=x]$, $\mathbb E[\epsilon\mid X=x]=0$, $\operatorname{Var}(\epsilon\mid X=x)=\sigma^2(x)$라 하자. 학습 데이터셋 $D$와 독립적인 새 관측값을 사용하고, 예측기의 2차 모멘트가 유한하다고 가정한다. Gaussian noise나 등분산성은 필수 조건이 아니다.
+회귀에서 $Y=f^*(X)+\epsilon$, $f^*(x)=\mathbb E[Y\mid X=x]$, $\mathbb E[\epsilon\mid X=x]=0$, $\mathrm{Var}(\epsilon\mid X=x)=\sigma^2(x)$라 하자. 학습 데이터셋 $D$와 독립적인 새 관측값을 사용하고, 예측기의 2차 모멘트가 유한하다고 가정한다. Gaussian noise나 등분산성은 필수 조건이 아니다.
 
 고정된 입력 $x$에서 여러 학습 데이터셋으로 훈련한 예측기의 평균을 $\mu(x)=\mathbb E_D[\hat f_D(x)]$라 하면,
 
@@ -34,11 +34,11 @@ Bias는 평균 예측이 정답 함수에서 얼마나 벗어나는지, Variance
 
 ## 3. Regularization: Ridge의 수학적 의미
 
-선형 회귀를 복습하자. 중심화된 데이터에서 절편을 제외하고 $y=X\beta+\epsilon$, $\operatorname{Cov}(\epsilon\mid X)=\sigma^2I$라 하자. Ridge는 다음을 최소화한다.
+선형 회귀를 복습하자. 중심화된 데이터에서 절편을 제외하고 $y=X\beta+\epsilon$, $\mathrm{Cov}(\epsilon\mid X)=\sigma^2I$라 하자. Ridge는 다음을 최소화한다.
 
 $$\|y-Xw\|_2^2+\lambda\|w\|_2^2,\qquad \hat w_\lambda=(X^TX+\lambda I)^{-1}X^Ty$$
 
-$X^TX=V\operatorname{diag}(s_j^2)V^T$로 분해하면 각 고유 방향의 계수 기대값은 참 계수에 $s_j^2/(s_j^2+\lambda)$를 곱한 값이다. 해당 방향의 추정 분산은 $\sigma^2s_j^2/(s_j^2+\lambda)^2$다. 작은 singular value 방향의 노이즈 증폭을 억제하는 대신 편향을 도입한다. 이 식은 고정 설계행렬에 조건부인 계수 분산이며 예측 분산과 동일하지 않다.
+$X^TX=V\mathrm{diag}(s_j^2)V^T$로 분해하면 각 고유 방향의 계수 기대값은 참 계수에 $s_j^2/(s_j^2+\lambda)$를 곱한 값이다. 해당 방향의 추정 분산은 $\sigma^2s_j^2/(s_j^2+\lambda)^2$다. 작은 singular value 방향의 노이즈 증폭을 억제하는 대신 편향을 도입한다. 이 식은 고정 설계행렬에 조건부인 계수 분산이며 예측 분산과 동일하지 않다.
 
 정규화 강도 $\lambda$는 validation에서 선택한다. 실제 구현에서는 역행렬을 직접 만들기보다 안정적인 선형 시스템 풀이 또는 SVD를 사용한다. feature scaling은 패널티의 상대적 의미를 바꾸므로 train fold 안에서 적합한다. 희소한 참 계수가 예상되면 Lasso, 상관된 feature가 많으면 Ridge 또는 Elastic Net을 비교한다. 강한 비선형 상호작용에는 tree ensemble도 후보지만 데이터 크기와 운영 비용을 함께 고려한다.
 

@@ -69,7 +69,7 @@ $$t^*=\frac{C_{FP}}{C_{FP}+C_{FN}}$$
 Baseline은 양성 비율 기반 상수 확률, 규칙 기반 경보, Logistic Regression으로 설정한다. PCA, scaling, imputation, feature selection, oversampling은 각 학습 fold 내부에서만 적합한다. 학습 점수와 검증 점수 차이, 서비스별 FN, 부하별 FP를 분석하고 규제 강도, feature, 데이터 품질을 개선한다.
 
 ## 7. 연구 심화: CV 불확실성
-$$\operatorname{Var}(\bar L)=\frac1{K^2}\left(\sum_k\operatorname{Var}(L_k)+2\sum_{i<j}\operatorname{Cov}(L_i,L_j)\right)$$
+$$\mathrm{Var}(\bar L)=\frac1{K^2}\left(\sum_k\mathrm{Var}(L_k)+2\sum_{i<j}\mathrm{Cov}(L_i,L_j)\right)$$
 fold 학습 집합이 겹치므로 표준편차를 단순히 $\sqrt K$로 나눈 값을 신뢰구간으로 쓰는 것은 일반적으로 정당하지 않다. Bengio & Grandvalet(2004)은 K-fold CV 분산의 보편적인 불편 추정량이 존재하지 않음을 보였다. 반복 CV는 분할 민감도를 보여주지만 독립 표본을 새로 얻는 것은 아니다.
 
 독립 holdout에서 두 고정 모델의 표본별 손실 차이 $d_i=\ell_A(i)-\ell_B(i)$를 계산하고 paired bootstrap으로 평균 차이의 불확실성을 추정할 수 있다. 그룹/시간 상관이 있으면 cluster/block bootstrap을 고려한다. 학습 자체의 변동까지 평가하려면 재학습도 반복해야 한다.

@@ -53,7 +53,7 @@ $$\mathcal L_{\mathrm{MAP}}=-\log p(D\mid\theta)-\log p(\theta)$$
 
 성공과 실패를 나타내는 이진 관측이 공통 확률 p에 조건부 독립이라고 가정한다.
 
-$$X_i\mid p\sim\operatorname{Bernoulli}(p),\qquad p\sim\operatorname{Beta}(\alpha,\beta)$$
+$$X_i\mid p\sim\mathrm{Bernoulli}(p),\qquad p\sim\mathrm{Beta}(\alpha,\beta)$$
 
 $$f(p)=\frac{p^{\alpha-1}(1-p)^{\beta-1}}{B(\alpha,\beta)}$$
 
@@ -65,7 +65,7 @@ $$p(D\mid p)\propto p^s(1-p)^f$$
 
 $$p(p\mid D)\propto p^{\alpha+s-1}(1-p)^{\beta+f-1}$$
 
-$$p\mid D\sim\operatorname{Beta}(\alpha+s,\beta+f)$$
+$$p\mid D\sim\mathrm{Beta}(\alpha+s,\beta+f)$$
 
 Prior와 Posterior가 같은 분포 계열에 속하므로 Conjugate Prior라고 한다. 복잡한 수치 적분 없이 업데이트가 가능하다.
 
@@ -123,9 +123,9 @@ $$\hat w=(X^TX+\lambda I)^{-1}X^Ty$$
 
 12월 7일의 SVD를 복습하자.
 
-$$X=U\operatorname{diag}(s_i)V^T$$
+$$X=U\mathrm{diag}(s_i)V^T$$
 
-$$\hat w_{\mathrm{Ridge}}=V\operatorname{diag}\left(\frac{s_i}{s_i^2+\lambda}\right)U^Ty$$
+$$\hat w_{\mathrm{Ridge}}=V\mathrm{diag}\left(\frac{s_i}{s_i^2+\lambda}\right)U^Ty$$
 
 OLS Pseudoinverse는 양의 특이값 방향에서 1/s_i를 사용한다. 작은 특이값에 의한 Noise 증폭을 Ridge가 억제한다.
 
@@ -159,7 +159,7 @@ $$\partial|w|=\begin{cases}1&w>0\\[-1,1]&w=0\\-1&w<0\end{cases}$$
 
 $$\min_w\frac12(w-z)^2+\lambda|w|$$
 
-$$w^*=\operatorname{sign}(z)\max(|z|-\lambda,0)$$
+$$w^*=\mathrm{sign}(z)\max(|z|-\lambda,0)$$
 
 L2 비교 목적함수 ½(w−z)²+λw²/2의 해는 z/(1+λ)다.
 
@@ -303,7 +303,7 @@ $$\mathcal R(\theta)=\lambda\|\theta-\theta_0\|_2^2$$
 
 이전 장애율 1%를 근거로 Beta(1,99)를 설정하고 신규 요청 3건이 모두 실패했다고 가정한다.
 
-$$p_{\mathrm{failure}}\mid D\sim\operatorname{Beta}(4,99)$$
+$$p_{\mathrm{failure}}\mid D\sim\mathrm{Beta}(4,99)$$
 
 | 추정 | 실패율 |
 |---|---:|
