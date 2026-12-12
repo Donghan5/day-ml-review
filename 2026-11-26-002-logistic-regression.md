@@ -15,7 +15,7 @@
 | Closed-form | 조건부 존재 | 일반적으로 없음 |
 
 ## 2. 데이터 특성과 가정
-입력과 확률 자체가 아니라 Log-Odds가 선형이다. 조건부 Bernoulli 분포, 관측의 조건부 독립성, 적절한 모형 명세, 완전한 다중공선성 및 완전분리 부재가 고전적인 추론에 중요하다. 정규성이나 등분산성은 요구하지 않는다. $\operatorname{Var}(Y\mid X)=p(1-p)$.
+입력과 확률 자체가 아니라 Log-Odds가 선형이다. 조건부 Bernoulli 분포, 관측의 조건부 독립성, 적절한 모형 명세, 완전한 다중공선성 및 완전분리 부재가 고전적인 추론에 중요하다. 정규성이나 등분산성은 요구하지 않는다. $\mathrm{Var}(Y\mid X)=p(1-p)$.
 
 고차원 희소 데이터에는 정규화가 유용하며, 비선형 상호작용에는 feature engineering, 불균형에는 적절한 평가와 threshold 조정이 필요하다.
 
@@ -54,7 +54,7 @@ $$\sigma'(z)=p(1-p)$$
 $$\frac{\partial L}{\partial z}=\left(-\frac yp+\frac{1-y}{1-p}\right)p(1-p)=p-y$$
 $$\nabla J=\frac1nX^\top(p-y),\quad w_{t+1}=w_t-\eta\nabla J$$
 Linear Regression의 gradient $X^\top(Xw-y)/n$과 유사하다. 이 구조는 MLP와 Transformer 출력 계층에도 연결된다.
-$$H=\frac1nX^\top RX,\quad R=\operatorname{diag}(p_i(1-p_i))$$
+$$H=\frac1nX^\top RX,\quad R=\mathrm{diag}(p_i(1-p_i))$$
 Hessian은 positive semidefinite이고 목적 함수는 convex하다. 유한한 최적해 존재까지 보장하지는 않는다.
 
 | Solver | 비용/특성 | 적용 |

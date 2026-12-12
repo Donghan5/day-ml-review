@@ -40,7 +40,7 @@ $$H(q,p)=H(q)+D_{KL}(q\|p)$$
 실제 분포 q의 entropy는 고정되어 있으므로 기대 Cross-Entropy 최소화는 KL divergence 최소화와 동일하다. Knowledge Distillation, VAE, LLM 학습의 기반이다.
 
 ## 6. Gradient와 최적화
-$$\frac{\partial p_i}{\partial z_j}=p_i(\delta_{ij}-p_j),\qquad J=\operatorname{diag}(p)-pp^\top$$
+$$\frac{\partial p_i}{\partial z_j}=p_i(\delta_{ij}-p_j),\qquad J=\mathrm{diag}(p)-pp^\top$$
 
 p=(0.7,0.2,0.1)일 때 Jacobian:
 
@@ -57,7 +57,7 @@ $$\nabla_W J=\frac1n X^\top(P-Y)$$
 SGD, GD, L-BFGS를 적용할 수 있다. 선형 Softmax Regression은 convex이지만 유일한 유한 최적해가 항상 존재하지 않는다.
 
 ## 7. Identifiability와 IIA
-$$\operatorname{softmax}(z+c\mathbf1)=\operatorname{softmax}(z)$$
+$$\mathrm{softmax}(z+c\mathbf1)=\mathrm{softmax}(z)$$
 
 공통 상수를 더해도 예측이 같으므로 기준 클래스 고정 또는 제약/정규화를 고려한다. 클래스 간 비율 $p_i/p_j=e^{z_i-z_j}$은 다른 클래스의 logit과 무관하다. IIA는 유사한 선택지가 추가되는 discrete choice 문제에서 한계가 될 수 있다. Nested/Mixed Logit을 고려한다.
 

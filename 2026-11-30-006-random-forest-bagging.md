@@ -26,7 +26,7 @@ Decision Tree는 비선형 관계와 feature interaction을 잘 포착하지만,
 고정 입력 x에서 각 트리 예측의 분산이 $\sigma_T^2$, 서로 다른 트리의 쌍별 상관계수가 $\rho$라고 가정하면,
 
 $$
-\operatorname{Var}(\bar T)=\frac{1}{B^2}[B\sigma_T^2+B(B-1)\rho\sigma_T^2]=\sigma_T^2\left(\rho+\frac{1-\rho}{B}\right).
+\mathrm{Var}(\bar T)=\frac{1}{B^2}[B\sigma_T^2+B(B-1)\rho\sigma_T^2]=\sigma_T^2\left(\rho+\frac{1-\rho}{B}\right).
 $$
 
 | B | rho=0 | rho=0.1 | rho=0.5 |

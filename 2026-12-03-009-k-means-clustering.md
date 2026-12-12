@@ -42,7 +42,7 @@ Linear Regression 복습: 제곱오차를 최소화하는 상수는 평균이다
 
 $$z_i\leftarrow\arg\min_k\|x_i-\mu_k\|^2$$
 
-$$\mu_k\leftarrow\operatorname{mean}(C_k)$$
+$$\mu_k\leftarrow\mathrm{mean}(C_k)$$
 
 예시: 1차원 데이터 [1,2,3,8,9,10], K=2, 초기 중심 (1,3). 동률인 2는 첫 군집에 할당한다.
 

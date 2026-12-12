@@ -15,7 +15,7 @@ $$\hat w=\arg\min_w[\mathcal L_{data}(w)+\lambda\Omega(w)]$$
 ## 02. Bias–Variance Trade-off
 $Y=f(X)+\epsilon$, 조건부 평균 0, 분산 $\sigma^2$인 잡음을 가정한다. 고정 입력의 독립 테스트 관측값에 대해:
 
-$$\mathbb E[(Y-\hat f(x))^2]=\operatorname{Bias}^2+\operatorname{Variance}+\sigma^2$$
+$$\mathbb E[(Y-\hat f(x))^2]=\mathrm{Bias}^2+\mathrm{Variance}+\sigma^2$$
 
 Bias는 평균 예측의 편차, Variance는 학습 표본에 따른 예측 변동, Irreducible Error는 제거할 수 없는 잡음이다. 정규화가 강해지면 전형적으로 분산은 줄고 편향은 커진다. 테스트 오차가 반드시 U자 형태인 것은 아니다.
 
@@ -39,7 +39,7 @@ $$\kappa_2(H)=\frac{\mu_{max}+\lambda}{\mu_{min}+\lambda}$$
 
 SVD $X=U\Sigma V^\top$에서:
 
-$$\hat w=V\operatorname{diag}\left(\frac{s_i}{s_i^2+n\lambda}\right)U^\top y$$
+$$\hat w=V\mathrm{diag}\left(\frac{s_i}{s_i^2+n\lambda}\right)U^\top y$$
 $$r_i=\frac{s_i^2}{s_i^2+n\lambda}$$
 
 작은 특이값 방향일수록 더 강하게 축소된다. 실제 구현에서는 역행렬을 직접 계산하지 않는다.
@@ -47,9 +47,9 @@ $$r_i=\frac{s_i^2}{s_i^2+n\lambda}$$
 ## 04. Lasso — L1
 $$J(w)=\frac{\|y-Xw\|^2}{2n}+\lambda\|w\|_1$$
 
-0에서 절댓값의 subgradient는 [-1,1]이다. 잔차 $r=y-Xw$에 대해 최적점에서 $w_j=0$이면 $|x_j^\top r/n|\le\lambda$이며, 0이 아니면 $x_j^\top r/n=\lambda\operatorname{sign}(w_j)$이다. 작은 신호가 정확히 0이 되는 이유다.
+0에서 절댓값의 subgradient는 [-1,1]이다. 잔차 $r=y-Xw$에 대해 최적점에서 $w_j=0$이면 $|x_j^\top r/n|\le\lambda$이며, 0이 아니면 $x_j^\top r/n=\lambda\mathrm{sign}(w_j)$이다. 작은 신호가 정확히 0이 되는 이유다.
 
-직교 정규화 설계 $X^\top X/n=I$에서 $a=X^\top y/n$이라 하면 Ridge는 $a_j/(1+\lambda)$, Lasso는 $\operatorname{sign}(a_j)\max(|a_j|-\lambda,0)$이다. L1 제약은 마름모, L2는 원이며 L1의 축 위 꼭짓점에서 최적해가 발생하기 쉽다.
+직교 정규화 설계 $X^\top X/n=I$에서 $a=X^\top y/n$이라 하면 Ridge는 $a_j/(1+\lambda)$, Lasso는 $\mathrm{sign}(a_j)\max(|a_j|-\lambda,0)$이다. L1 제약은 마름모, L2는 원이며 L1의 축 위 꼭짓점에서 최적해가 발생하기 쉽다.
 
 | a | Ridge λ=0.5 | Lasso λ=0.5 |
 |---:|---:|---:|
@@ -69,7 +69,7 @@ Gaussian likelihood에서 Gaussian prior는 L2, 독립 Laplace prior는 L1에 �
 ## 07. 최적화 및 연구 수준
 Ridge는 Cholesky, QR/SVD 또는 iterative solver를 사용한다. Lasso는 coordinate descent 또는 proximal gradient를 사용한다.
 $$w^{t+1}=S_{\eta\lambda}(w^t-\eta\nabla\mathcal L(w^t))$$
-$S_t(a)=\operatorname{sign}(a)\max(|a|-t,0)$.
+$S_t(a)=\mathrm{sign}(a)\max(|a|-t,0)$.
 Dense gradient는 O(nd), coordinate sweep도 잔차 캐시 사용 시 O(nd), 반복 횟수는 conditioning 등에 의존한다. Ridge의 effective degrees of freedom은 $\sum_i s_i^2/(s_i^2+n\lambda)$이다. Lasso의 예측 성공이 진짜 변수 복원을 보장하지 않는다. Support recovery에는 sparsity, 충분한 신호 크기 및 설계 행렬 조건(예: irrepresentable condition)이 필요할 수 있다.
 
 ## 08. Model Evaluation
