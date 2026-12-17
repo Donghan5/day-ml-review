@@ -90,7 +90,10 @@ $$
 - **효율**은 사전에 정한 검증 손실까지 걸린 시간과 도달한 실행 비율을 함께 본다. 운영 목표는 같은 오경보 예산에서의 장애 재현율이다.
 - **관측 비용**을 줄이려면 모든 활성화를 CPU로 복사하지 말고 디바이스에서 요약한 값을 초기에 자주, 이후에는 드물게 기록한다. 여러 GPU의 전역 RMS는 제곱합과 원소 수를 각각 합친 뒤 계산한다. 장치별 RMS를 그대로 평균하면 다른 값이 나올 수 있다.
 
-사전학습 체크포인트를 읽을 때는 로드된 본체 가중치를 보존하고 새로 추가한 헤드에만 필요한 초기화를 적용한다. 학습 직전 누락된 키와 예상치 못한 키를 확인하면 실수로 본체를 재초기화한 상황을 빠르게 찾을 수 있다.
+사전학습 체크포인트를 읽을 때는 로드된 본체 가중치를 보존하고 새로 추가한 헤드에만 필요한 초기화를 적용한다. 확인은 두 시점으로 나눈다.
+
+- **로드 시점** · `load_state_dict`가 돌려주는 누락된 키와 예상치 못한 키로 이름과 구조의 불일치를 확인한다. 정상적으로 로드한 뒤 `model.apply(init_weights)`처럼 본체를 다시 초기화해도 두 목록은 비어 있다. 따라서 이 검사로는 재초기화를 찾을 수 없다.
+- **학습 직전** · 원본 체크포인트나 로드 직후 따로 복제해 둔 본체 텐서와 현재 값을 비교한다. `state_dict()`가 돌려주는 텐서는 모델 파라미터와 저장 공간을 공유하는 얕은 복사본이다. 비교 기준으로 보관하려면 `clone()`이나 `copy.deepcopy`로 복제해야 한다. 그러지 않으면 재초기화된 값과 자기 자신을 비교하게 된다.
 
 ## 7. Active Recall
 
@@ -116,6 +119,7 @@ $$
 
 - [Glorot & Bengio (2010), Understanding the Difficulty of Training Deep Feedforward Neural Networks](https://proceedings.mlr.press/v9/glorot10a.html)
 - [He et al. (2015), Delving Deep into Rectifiers](https://arxiv.org/abs/1502.01852)
+- [PyTorch, Module.load_state_dict · state_dict](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html)
 - [Pennington, Schoenholz & Ganguli (2017), Resurrecting the Sigmoid in Deep Learning through Dynamical Isometry](https://arxiv.org/abs/1711.04735)
 
 **다음 회차** · #022 Optimization Algorithms
